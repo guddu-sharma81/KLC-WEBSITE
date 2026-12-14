@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { SPECIALITIES_DETAIL } from '../data/specialitiesDetailData';
 import { DOCTORS } from '../data/hospitalData';
+import { applyPageSEO } from '../utils/seo';
 
 export default function SpecialityDetailPage({ 
   specialitySlug = 'knee-replacement', 
@@ -19,10 +20,16 @@ export default function SpecialityDetailPage({
   // Retrieve data or fallback
   const data = SPECIALITIES_DETAIL[specialitySlug] || SPECIALITIES_DETAIL['knee-replacement'];
 
-  // Scroll to top on slug change
+  // Scroll to top & apply SEO metadata on slug change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [specialitySlug]);
+    applyPageSEO({
+      title: `${data.title} in Patna | KLC Hospitals`,
+      description: `${data.subtitle || data.title} at KLC Hospitals, Kankarbagh, Patna. Book consultation with super-specialists or call 74820-68777.`,
+      keywords: `${data.title}, ${data.title} Patna, Best ${data.title} Hospital Bihar, KLC Hospitals`,
+      path: `/specialities/${specialitySlug}`
+    });
+  }, [specialitySlug, data]);
 
   // Filter relevant doctors
   const relevantDoctors = DOCTORS.filter(doc => {

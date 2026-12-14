@@ -1,18 +1,43 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Search, Star, Calendar, Clock, Award, ShieldCheck, 
   CheckCircle2, ArrowRight, PhoneCall, Sparkles, Filter 
 } from 'lucide-react';
 import { DOCTORS } from '../data/hospitalData';
+import { setJsonLd } from '../utils/seo';
 
-export default function DoctorsPage({ onOpenBooking, onNavigate }) {
+export default function DoctorsPage({ onOpenBooking, onBookDoctor, onNavigate }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDept, setSelectedDept] = useState('all');
 
+  useEffect(() => {
+    setJsonLd('doctors-list-jsonld', {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'KLC Hospitals Doctors & Specialists',
+      itemListElement: DOCTORS.map((doc, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Physician',
+          name: doc.name,
+          jobTitle: doc.designation,
+          medicalSpecialty: doc.departmentName,
+          url: `${window.location.origin}/doctors/${doc.slug}`
+        }
+      }))
+    });
+    return () => {
+      const el = document.getElementById('doctors-list-jsonld');
+      if (el) el.remove();
+    };
+  }, []);
+
   const filteredDoctors = DOCTORS.filter((doc) => {
-    const matchesDept = selectedDept === 'all' || doc.department === selectedDept;
+    const matchesDept = selectedDept === 'all' || doc.department === selectedDept || (doc.departments && doc.departments.includes(selectedDept));
     const matchesQuery = 
       doc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (doc.designation && doc.designation.toLowerCase().includes(searchQuery.toLowerCase())) ||
       doc.speciality.toLowerCase().includes(searchQuery.toLowerCase()) ||
       doc.degrees.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesDept && matchesQuery;
@@ -20,12 +45,15 @@ export default function DoctorsPage({ onOpenBooking, onNavigate }) {
 
   const departments = [
     { id: 'all', label: 'All Specialists' },
-    { id: 'cardiology', label: 'Cardiology' },
-    { id: 'neurology', label: 'Neurology' },
+    { id: 'gensurgery', label: 'General Surgery' },
     { id: 'orthopaedics', label: 'Orthopaedics' },
-    { id: 'oncology', label: 'Oncology' },
-    { id: 'robotic', label: 'Robotic Surgery' },
-    { id: 'paediatrics', label: 'Paediatrics' },
+    { id: 'laserlap', label: 'Laser & Laparoscopic' },
+    { id: 'urology', label: 'Urology' },
+    { id: 'cardiology', label: 'Cardiology & Medicine' },
+    { id: 'obgyn', label: 'Gynaecology' },
+    { id: 'paediatrics', label: 'Paediatrics & NICU' },
+    { id: 'genmedicine', label: 'General Medicine' },
+    { id: 'leadership', label: 'Leadership' },
   ];
 
   return (
@@ -109,49 +137,93 @@ export default function DoctorsPage({ onOpenBooking, onNavigate }) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredDoctors.map((doc) => (
-              <div
+              <article
                 key={doc.id}
-                className="rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#008277]/40 transition-all overflow-hidden flex flex-col justify-between"
+                onClick={() => onNavigate('doctor-detail', doc.slug)}
+                className="rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-2xl hover:-translate-y-1 hover:border-[#008277]/50 transition-all duration-300 overflow-hidden flex flex-col justify-between cursor-pointer group"
               >
                 <div>
-                  {/* Doctor Full Image / Poster */}
-                  <div className="w-full bg-slate-50 overflow-hidden border-b border-slate-100">
-                    <img 
-                      src={doc.image} 
-                      alt={doc.name} 
-                      className="w-full h-auto object-contain transition-transform duration-300 hover:scale-[1.01]"
-                    />
+                  {/* Doctor Portrait */}
+                  <div className="relative bg-gradient-to-b from-slate-50 to-white p-5 pb-3 border-b border-slate-100">
+                    <div className="relative aspect-[4/4.2] w-full max-w-[260px] mx-auto rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-xs">
+                      <img 
+                        src={doc.image} 
+                        alt={`${doc.name} - ${doc.designation}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+
+                    {/* Availability & Experience Badges */}
+                    <div className="flex items-center justify-between gap-2 mt-3 px-1">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>Available</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-50 text-[#008277] text-[11px] font-bold border border-teal-100">
+                        <Award size={12} />
+                        <span>{doc.experience}</span>
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Doctor Details & Points */}
-                  <div className="p-5 space-y-3">
-                    {/* Highlights / Points in Boxes */}
-                    <div className="flex flex-wrap gap-1.5">
-                      <span className="px-2.5 py-1 rounded-lg bg-teal-50 text-[#008277] text-xs font-bold border border-teal-100">
-                        {doc.experience} Experience
+                  {/* Doctor Name, Designation & Department */}
+                  <div className="p-5 text-center space-y-2">
+                    <h2 className="text-lg sm:text-xl font-black text-[#002420] group-hover:text-[#008277] transition-colors leading-snug">
+                      {doc.name}
+                    </h2>
+                    <p className="text-xs sm:text-sm font-bold text-[#008277]">
+                      {doc.designation}
+                    </p>
+                    <p className="text-[11px] text-slate-500 font-medium line-clamp-1">
+                      {doc.degrees}
+                    </p>
+
+                    <div className="pt-1 flex justify-center">
+                      <span className="px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-[11px] font-extrabold uppercase tracking-wider border border-sky-200">
+                        {doc.departmentName}
                       </span>
-                      {doc.badges && doc.badges.map((b, bIdx) => (
-                        <span key={bIdx} className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
-                          {b}
-                        </span>
-                      ))}
                     </div>
                   </div>
                 </div>
 
-                {/* Bottom CTA button */}
-                <div className="p-5 pt-0">
+                {/* Bottom Actions: View SEO Profile & Book OPD */}
+                <div className="p-5 pt-0 grid grid-cols-2 gap-2.5">
                   <button
-                    onClick={() => onOpenBooking()}
-                    className="w-full py-3 rounded-xl bg-[#008277] hover:bg-[#009b8e] text-white font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onNavigate('doctor-detail', doc.slug);
+                    }}
+                    className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-teal-50 text-[#002e29] hover:text-[#008277] font-bold text-xs border border-slate-200 hover:border-teal-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Calendar size={15} />
-                    <span>Book Appointment</span>
+                    <span>View Profile</span>
+                    <ArrowRight size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (onBookDoctor) {
+                        onBookDoctor({
+                          name: doc.name,
+                          department: doc.departmentName,
+                          id: doc.id
+                        });
+                      } else {
+                        onOpenBooking();
+                      }
+                    }}
+                    className="py-2.5 px-3 rounded-xl bg-[#008277] hover:bg-[#002420] text-white font-bold text-xs shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Calendar size={13} className="text-[#f8df8c]" />
+                    <span>Book OPD</span>
                   </button>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}

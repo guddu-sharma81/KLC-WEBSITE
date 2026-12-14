@@ -5,7 +5,7 @@ import {
   Clock, Sparkles, Activity, FileCheck, Stethoscope,
   BedDouble, HeartPulse, Baby, Eye, ChevronRight
 } from 'lucide-react';
-import { HOSPITAL_INFO, STATS, DOCTORS } from '../data/hospitalData';
+import { HOSPITAL_INFO, STATS } from '../data/hospitalData';
 import { 
   aboutUsImg,
   emergencyFacilityImg,
@@ -311,69 +311,6 @@ export default function AboutPage({ onOpenBooking, onNavigate }) {
                   <p className="text-xs text-slate-600 leading-relaxed">
                     {room.desc}
                   </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 6. OUR MEDICAL FACULTY & SENIOR LEADERSHIP (With Real Doctor Photos) */}
-        <div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#008277]">
-                Distinguished Doctors
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#002e29] mt-1">
-                Eminent Consultants & Department Heads
-              </h2>
-            </div>
-
-            <button
-              onClick={() => onNavigate('doctors')}
-              className="text-xs sm:text-sm font-bold text-[#008277] hover:underline flex items-center gap-1 cursor-pointer"
-            >
-              <span>View All 160+ Specialist Faculty</span>
-              <ArrowRight size={14} />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DOCTORS.slice(0, 4).map((doc) => (
-              <div
-                key={doc.id}
-                className="rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-[#008277]/40 transition-all p-5 flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="relative rounded-2xl overflow-hidden aspect-square mb-4 bg-slate-100">
-                    <img 
-                      src={doc.image} 
-                      alt={doc.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-103"
-                    />
-                    <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 text-teal-300 text-[10px] font-bold backdrop-blur-xs">
-                      {doc.experience} Experience
-                    </div>
-                  </div>
-
-                  <h3 className="font-extrabold text-base text-[#002e29] leading-snug group-hover:text-[#008277] transition-colors">
-                    {doc.name}
-                  </h3>
-                  <p className="text-xs text-[#008277] font-bold mt-0.5">
-                    {doc.role}
-                  </p>
-                  <p className="text-[11px] text-slate-500 mt-1 line-clamp-1">
-                    {doc.degrees}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-slate-100">
-                  <button
-                    onClick={onOpenBooking}
-                    className="w-full py-2 rounded-xl bg-[#008277] hover:bg-[#009b8e] text-white text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
-                  >
-                    Book OPD Consultation
-                  </button>
                 </div>
               </div>
             ))}

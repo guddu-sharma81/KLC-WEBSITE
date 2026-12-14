@@ -3,9 +3,9 @@
 import img1 from './Gallary/Reception.jpg';
 import img2 from './Gallary/Nursing-staffs.jpg';
 import img3 from './Gallary/therapy.jpeg';
-import img4 from './Gallary/ChatGPT Image Sep 5, 2026, 10_55_05 PM.png';
-import img5 from './Gallary/ChatGPT Image Sep 5, 2026, 11_19_43 PM.png';
-import img6 from './Gallary/ChatGPT Image Sep 5, 2026, 11_22_58 PM.png';
+import img4 from './Gallary/DSC02129.JPG';
+import img5 from './Gallary/DSC02147.JPG';
+import img6 from './Gallary/DSC02150.JPG';
 import img7 from './Gallary/WhatsApp Image 2026-08-04 at 9.45.16 AM (1).jpeg';
 import img8 from './Gallary/WhatsApp Image 2026-08-06 at 2.38.52 PM (1).jpeg';
 import img9 from './Gallary/WhatsApp Image 2026-08-12 at 4.38.44 PM.jpeg';
@@ -29,10 +29,56 @@ import img26 from './Gallary/WhatsApp Image 2026-08-25 at 1.46.01 AM (2).jpeg';
 import img27 from './Gallary/WhatsApp Image 2026-08-25 at 1.46.01 AM.jpeg';
 import img28 from './Gallary/WhatsApp Image 2026-08-25 at 1.46.02 AM (1) (1).jpeg';
 import img29 from './Gallary/WhatsApp Image 2026-08-25 at 1.46.02 AM.jpeg';
+import img30 from './Gallary/hospital-corridor-hallway.jpg';
+import img31 from './Gallary/bio-medical-waste-segregation.jpg';
+import img32 from './Gallary/inpatient-recovery-ward.jpg';
+import img33 from './Gallary/automated-pathology-laboratory.jpg';
+import img34 from './Gallary/private-ward-patient-room.jpg';
+import img35 from './Gallary/pharmacy-dispensary-counter.jpg';
 
 export const REAL_GALLERY_DATA = [
   {
     id: 1,
+    title: 'Hospital Care Corridor & Emergency Passage',
+    category: 'campus',
+    categoryLabel: 'Hospital Campus & Lobby',
+    desc: 'Main inpatient care corridor with dedicated emergency stretchers, fire exit access, CCTV surveillance, and drinking water facility.',
+    image: img30,
+  },
+  {
+    id: 2,
+    title: 'Advanced Automated Pathology & Diagnostic Lab',
+    category: 'diagnostics',
+    categoryLabel: 'Diagnostics & Labs',
+    desc: 'Fully automated Mindray hematology, blood cell counters, and clinical biochemistry diagnostic analyzers.',
+    image: img33,
+  },
+  {
+    id: 3,
+    title: 'Comfort Inpatient Recovery Ward & Observation Beds',
+    category: 'rooms',
+    categoryLabel: 'Patient Rooms & Wards',
+    desc: 'Inpatient observation ward featuring curtain partitions, individual IV infusion stands, and ergonomic recovery beds.',
+    image: img32,
+  },
+  {
+    id: 4,
+    title: 'Executive Private Ward Patient Room',
+    category: 'rooms',
+    categoryLabel: 'Patient Rooms & Wards',
+    desc: 'Private air-conditioned recovery room equipped with modern hospital bed, central medical gas line, and attendant comfort.',
+    image: img34,
+  },
+  {
+    id: 5,
+    title: 'NABH Protocol Bio-Medical Waste Segregation',
+    category: 'campus',
+    categoryLabel: 'Hospital Campus & Team',
+    desc: 'Color-coded waste segregation system (Yellow, Blue, Black) ensuring stringent infection control and hospital sanitation.',
+    image: img31,
+  },
+  {
+    id: 6,
     title: 'Hospital Reception & Helpdesk',
     category: 'campus',
     categoryLabel: 'Hospital Campus & Lobby',
@@ -262,6 +308,14 @@ export const REAL_GALLERY_DATA = [
     categoryLabel: 'Patient Rooms & Wards',
     desc: 'Spacious patient room equipped with modern medical gas pipeline systems and patient amenities.',
     image: img29,
+  },
+  {
+    id: 35,
+    title: '24x7 In-House Hospital Pharmacy',
+    category: 'campus',
+    categoryLabel: 'Hospital Campus & Lobby',
+    desc: 'Round-the-clock licensed pharmacy dispensing authentic life-saving drugs, surgical consumables, and emergency medications.',
+    image: img35,
   }
 ];
 

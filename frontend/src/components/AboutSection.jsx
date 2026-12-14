@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Star, ShieldCheck, Award, CalendarCheck2, Stethoscope, Users, HeartPulse, GitBranch, Scissors } from 'lucide-react';
-import aboutImg from '../assets/About Us.png';
+import aboutImg from '../assets/About Us.webp';
 
 const highlights = [
   { text: "Bihar's Premier Super Multispeciality Hospital", bold: true },
@@ -13,14 +13,14 @@ const highlights = [
 ];
 
 const stats = [
-  { num: '52,000+', label: 'Successful Surgeries', icon: Scissors },
+  { num: '500+',    label: 'Successful Surgeries', icon: Scissors },
   { num: '160+',    label: 'Super Specialists',   icon: Stethoscope },
   { num: '99.4%',  label: 'Patient Satisfaction', icon: HeartPulse },
   { num: '2',      label: 'Branches',             icon: GitBranch },
 ];
 
-// Fake doctor avatar initials for group display
-const doctorAvatars = ['RK', 'SP', 'AM', 'NK', 'VR'];
+// Doctor avatar initials matching senior clinical faculty
+const doctorAvatars = ['NM', 'AS', 'NN', 'RR', 'CS'];
 
 const fadeLeft = {
   hidden: { opacity: 0, x: -50 },
@@ -231,6 +231,8 @@ export default function AboutSection({ onOpenBooking }) {
                   <img
                     src={aboutImg}
                     alt="About KLC Hospitals"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto object-cover block"
                   />
                 </div>

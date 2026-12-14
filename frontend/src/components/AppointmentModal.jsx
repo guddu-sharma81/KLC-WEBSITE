@@ -4,10 +4,10 @@ import { X, Calendar, User, Phone, Mail, Stethoscope, Clock, CheckCircle2 } from
 import { SPECIALTIES, DOCTORS } from '../data/hospitalData';
 
 export default function AppointmentModal({ isOpen, onClose, initialData }) {
-  const [department, setDepartment] = useState('Cardiology & Cardiac Surgery');
-  const [doctor, setDoctor] = useState('Dr. Rajesh K. Varma');
+  const [department, setDepartment] = useState('General Surgery');
+  const [doctor, setDoctor] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
-  const [slot, setSlot] = useState('10:30 AM');
+  const [slot, setSlot] = useState('10:00 AM - 11:30 AM');
   const [patientName, setPatientName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
   const [patientEmail, setPatientEmail] = useState('');
@@ -15,13 +15,100 @@ export default function AppointmentModal({ isOpen, onClose, initialData }) {
   const [isSuccess, setIsSuccess] = useState(false);
   const [ticketData, setTicketData] = useState(null);
 
+  // Helper to filter doctors by department title or id
+  const getDoctorsForDepartment = (deptName) => {
+    if (!deptName) return DOCTORS;
+    const cleanDept = deptName.toLowerCase().trim();
+    
+    // Find department id from SPECIALTIES if deptName matches a title
+    const specialtyObj = SPECIALTIES.find(
+      s => s.title.toLowerCase().trim() === cleanDept || s.id.toLowerCase().trim() === cleanDept
+    );
+    const targetId = specialtyObj ? specialtyObj.id.toLowerCase() : cleanDept;
+
+    const filtered = DOCTORS.filter((doc) => {
+      const docDept = (doc.department || '').toLowerCase();
+      const docDeptName = (doc.departmentName || '').toLowerCase();
+      const docDepts = (doc.departments || []).map(d => d.toLowerCase());
+      const docSpec = (doc.speciality || '').toLowerCase();
+
+      return (
+        docDept === targetId ||
+        docDepts.includes(targetId) ||
+        docDeptName === cleanDept ||
+        docDept === cleanDept ||
+        cleanDept.includes(docDept) ||
+        docDeptName.includes(cleanDept) ||
+        docSpec.includes(cleanDept) ||
+        cleanDept.includes(docSpec)
+      );
+    });
+
+    return filtered.length > 0 ? filtered : DOCTORS;
+  };
+
+  const handleDepartmentChange = (e) => {
+    const newDept = e.target.value;
+    setDepartment(newDept);
+    const availableDocs = getDoctorsForDepartment(newDept);
+    if (availableDocs.length > 0) {
+      setDoctor(`${availableDocs[0].name} (${availableDocs[0].designation || availableDocs[0].speciality})`);
+    } else {
+      setDoctor('');
+    }
+  };
+
   useEffect(() => {
+    let currentDept = department || 'General Surgery';
     if (initialData) {
-      if (initialData.department) setDepartment(initialData.department);
-      if (initialData.doctor) setDoctor(initialData.doctor);
+      // Match the exact doctor object by id or name so both doctor & department lock in cleanly
+      const matchedDoc = DOCTORS.find((d) => {
+        if (initialData.doctorId && d.id === initialData.doctorId) return true;
+        if (initialData.doctor) {
+          const target = initialData.doctor.toLowerCase().trim();
+          const fullLabel = `${d.name} (${d.designation || d.speciality})`.toLowerCase().trim();
+          return d.name.toLowerCase().trim() === target || fullLabel === target;
+        }
+        return false;
+      });
+
+      if (initialData.department) {
+        const matchedSpec = SPECIALTIES.find(
+          (s) =>
+            s.title.toLowerCase().trim() === initialData.department.toLowerCase().trim() ||
+            s.id.toLowerCase().trim() === initialData.department.toLowerCase().trim()
+        );
+        currentDept = matchedSpec ? matchedSpec.title : initialData.department;
+        setDepartment(currentDept);
+      } else if (matchedDoc) {
+        const matchedSpec = SPECIALTIES.find(
+          (s) =>
+            s.id === matchedDoc.department ||
+            s.title.toLowerCase() === (matchedDoc.departmentName || '').toLowerCase()
+        );
+        currentDept = matchedSpec ? matchedSpec.title : (matchedDoc.departmentName || currentDept);
+        setDepartment(currentDept);
+      }
+
+      if (matchedDoc) {
+        setDoctor(`${matchedDoc.name} (${matchedDoc.designation || matchedDoc.speciality})`);
+      } else {
+        const availableDocs = getDoctorsForDepartment(currentDept);
+        if (initialData.doctor) {
+          setDoctor(initialData.doctor);
+        } else if (availableDocs.length > 0) {
+          setDoctor(`${availableDocs[0].name} (${availableDocs[0].designation || availableDocs[0].speciality})`);
+        }
+      }
+
       if (initialData.date) setDate(initialData.date);
       if (initialData.timeSlot) setSlot(initialData.timeSlot);
       if (initialData.notes) setNotes(initialData.notes);
+    } else {
+      const availableDocs = getDoctorsForDepartment(currentDept);
+      if (availableDocs.length > 0 && !doctor) {
+        setDoctor(`${availableDocs[0].name} (${availableDocs[0].designation || availableDocs[0].speciality})`);
+      }
     }
   }, [initialData]);
 
@@ -93,7 +180,7 @@ export default function AppointmentModal({ isOpen, onClose, initialData }) {
                         <Stethoscope size={18} className="text-[#008277] shrink-0" />
                         <select 
                           value={department} 
-                          onChange={(e) => setDepartment(e.target.value)}
+                          onChange={handleDepartmentChange}
                           className="w-full bg-transparent text-sm font-semibold text-[#002e29] outline-none cursor-pointer"
                           required
                         >
@@ -117,9 +204,14 @@ export default function AppointmentModal({ isOpen, onClose, initialData }) {
                           className="w-full bg-transparent text-sm font-semibold text-[#002e29] outline-none cursor-pointer"
                           required
                         >
-                          {DOCTORS.map((d) => (
-                            <option key={d.id} value={d.name}>{d.name} ({d.speciality})</option>
-                          ))}
+                          {getDoctorsForDepartment(department).map((d) => {
+                            const docLabel = `${d.name} (${d.designation || d.speciality})`;
+                            return (
+                              <option key={d.id} value={docLabel}>
+                                {docLabel}
+                              </option>
+                            );
+                          })}
                         </select>
                       </div>
                     </div>

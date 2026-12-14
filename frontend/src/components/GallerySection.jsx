@@ -1,17 +1,28 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Image, Maximize2, X, Sparkles } from 'lucide-react';
-import { GALLERY_DATA } from '../data/hospitalData';
+import { Image, Maximize2, X, Sparkles, ChevronRight } from 'lucide-react';
+import { REAL_GALLERY_DATA } from '../assets/galleryImages';
 
 export default function GallerySection() {
-  const [activeCategory, setActiveCategory] = useState('All');
+  const [activeCategory, setActiveCategory] = useState('all');
   const [selectedImage, setSelectedImage] = useState(null);
 
-  const categories = ['All', 'Surgical Suites', 'Technology', 'Critical Care', 'In-Patient Care', 'Emergency', 'Rehabilitation'];
+  const categories = [
+    { id: 'all', label: 'All Photos' },
+    { id: 'campus', label: 'Hospital Campus & Lobby' },
+    { id: 'rooms', label: 'Patient Rooms & Wards' },
+    { id: 'diagnostics', label: 'Diagnostics & Labs' },
+    { id: 'ot', label: 'Modular OTs & Surgical' },
+    { id: 'icu', label: 'Smart ICUs & Critical Care' },
+    { id: 'therapy', label: 'Physiotherapy & Rehab' },
+  ];
 
-  const filteredGallery = activeCategory === 'All'
-    ? GALLERY_DATA
-    : GALLERY_DATA.filter((item) => item.category === activeCategory);
+  const filteredGallery = activeCategory === 'all'
+    ? REAL_GALLERY_DATA
+    : REAL_GALLERY_DATA.filter((item) => item.category === activeCategory);
+
+  // Show only 6 photos on homepage gallery section
+  const displayedGallery = filteredGallery.slice(0, 6);
 
   return (
     <section id="gallery" className="py-20 bg-gradient-to-b from-white to-[#f6faf9] relative border-t border-slate-100">
@@ -32,7 +43,7 @@ export default function GallerySection() {
             Hospital Gallery & Facilities
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Explore our world-class medical infrastructure, laminar airflow OTs, Da Vinci robotic surgery rooms, and executive patient recovery suites in Kankarbagh, Patna.
+            Explore authentic photos of KLC Hospitals Patna — including our care corridors, automated pathology lab, observation wards, private rooms, modular OTs, and modern physiotherapy center.
           </p>
         </motion.div>
 
@@ -40,15 +51,15 @@ export default function GallerySection() {
         <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
           {categories.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                activeCategory === cat
+                activeCategory === cat.id
                   ? 'bg-[#008277] text-white shadow-xs'
                   : 'bg-white text-slate-600 border border-slate-200 hover:border-teal-300 hover:text-[#008277]'
               }`}
             >
-              {cat}
+              {cat.label}
             </button>
           ))}
         </div>
@@ -59,7 +70,7 @@ export default function GallerySection() {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           <AnimatePresence>
-            {filteredGallery.map((item) => (
+            {displayedGallery.map((item) => (
               <motion.div
                 key={item.id}
                 layout
@@ -77,11 +88,11 @@ export default function GallerySection() {
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-65 group-hover:opacity-85 transition-opacity"></div>
                   
                   {/* Category Pill */}
-                  <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-[#005a52] text-[10px] font-extrabold px-2.5 py-1 rounded-md shadow-xs">
-                    {item.category}
+                  <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-[#005a52] text-[10px] font-extrabold px-2.5 py-1 rounded-md shadow-xs">
+                    {item.categoryLabel}
                   </span>
 
                   {/* Expand icon */}
@@ -100,6 +111,17 @@ export default function GallerySection() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* View Full Gallery Link Button */}
+        <div className="text-center mt-12">
+          <a
+            href="#gallery"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#005a52] to-[#008277] text-white font-bold text-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all cursor-pointer border border-[#d4af37]/40"
+          >
+            <span>Explore All Real Hospital Photos ({REAL_GALLERY_DATA.length} Images)</span>
+            <ChevronRight size={17} />
+          </a>
+        </div>
       </div>
 
       {/* Lightbox Modal */}
@@ -133,11 +155,16 @@ export default function GallerySection() {
               <div className="p-5 bg-white flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold text-[#008277] uppercase tracking-wider block mb-1">
-                    {selectedImage.category}
+                    {selectedImage.categoryLabel}
                   </span>
                   <h3 className="text-lg font-bold text-[#002e29]">
                     {selectedImage.title}
                   </h3>
+                  {selectedImage.desc && (
+                    <p className="text-xs text-slate-500 mt-1 max-w-2xl leading-relaxed">
+                      {selectedImage.desc}
+                    </p>
+                  )}
                 </div>
                 <span className="text-xs text-slate-400 font-medium">KLC Hospitals Patna</span>
               </div>

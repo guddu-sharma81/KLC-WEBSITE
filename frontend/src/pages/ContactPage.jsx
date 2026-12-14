@@ -38,7 +38,7 @@ export default function ContactPage({ onOpenBooking, onNavigate }) {
     {
       title: 'Official Email Helpdesk',
       desc: 'Corporate queries, insurance TPA claims, reports & patient support.',
-      email: 'info@klchospitals.info',
+      email: 'klchospitals24@gmail.com',
       icon: Mail,
       color: 'bg-amber-50 text-amber-700 border-amber-200'
     },

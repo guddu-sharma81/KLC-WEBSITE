@@ -6,19 +6,21 @@ import { useLanguage } from '../context/LanguageContext';
 
 export default function QuickBookingWidget({ onBookWithData }) {
   const { t } = useLanguage();
-  const [selectedDept, setSelectedDept] = useState('cardiology');
-  const [selectedDoctor, setSelectedDoctor] = useState('doc-1');
+  const [selectedDept, setSelectedDept] = useState('gensurgery');
+  const [selectedDoctor, setSelectedDoctor] = useState('doc-10');
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [selectedSlot, setSelectedSlot] = useState('Morning (10:30 AM - 01:00 PM)');
 
   const filteredDoctors = DOCTORS.filter(
-    (doc) => !selectedDept || doc.department === selectedDept
+    (doc) => !selectedDept || doc.department === selectedDept || (doc.departments && doc.departments.includes(selectedDept))
   );
 
   const handleDeptChange = (e) => {
     const dept = e.target.value;
     setSelectedDept(dept);
-    const matchedDocs = DOCTORS.filter((d) => d.department === dept);
+    const matchedDocs = DOCTORS.filter((d) => 
+      !dept || d.department === dept || (d.departments && d.departments.includes(dept))
+    );
     if (matchedDocs.length > 0) {
       setSelectedDoctor(matchedDocs[0].id);
     } else {
@@ -28,11 +30,11 @@ export default function QuickBookingWidget({ onBookWithData }) {
 
   const handleQuickSubmit = (e) => {
     e.preventDefault();
-    const docObj = DOCTORS.find((d) => d.id === selectedDoctor) || DOCTORS[0];
+    const docObj = DOCTORS.find((d) => d.id === selectedDoctor) || filteredDoctors[0] || DOCTORS[0];
     const deptObj = SPECIALTIES.find((s) => s.id === selectedDept) || SPECIALTIES[0];
     onBookWithData({
       department: deptObj.title,
-      doctor: docObj.name,
+      doctor: `${docObj.name} (${docObj.designation || docObj.speciality})`,
       doctorId: docObj.id,
       date: selectedDate,
       timeSlot: selectedSlot
@@ -98,7 +100,7 @@ export default function QuickBookingWidget({ onBookWithData }) {
                 {filteredDoctors.length > 0 ? (
                   filteredDoctors.map((doc) => (
                     <option key={doc.id} value={doc.id}>
-                      {doc.name}
+                      {doc.name} ({doc.designation || doc.speciality})
                     </option>
                   ))
                 ) : (

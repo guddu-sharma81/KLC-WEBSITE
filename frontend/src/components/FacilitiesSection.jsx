@@ -6,7 +6,7 @@ import {
   Check, Zap, Sparkles, ChevronRight
 } from 'lucide-react';
 
-import emergencyImg from '../assets/emergency_facility.jpg';
+import emergencyImg from '../assets/rooms/emergency.jpeg';
 import pharmacyImg from '../assets/pharmacy_facility.jpg';
 import laboratoryImg from '../assets/laboratory_facility.jpg';
 import radiologyImg from '../assets/radiology_facility.jpg';

@@ -14,15 +14,30 @@ import { useLanguage } from '../context/LanguageContext';
 
 export default function Navbar({ onOpenBooking, onOpenEmergency, currentPage = 'home', onNavigate = () => {} }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [specialtiesDropdownOpen, setSpecialtiesDropdownOpen] = useState(false);
   const [orthoFlyoutOpen, setOrthoFlyoutOpen] = useState(false);
   const [mobileSpecialtiesOpen, setMobileSpecialtiesOpen] = useState(false);
   const [mobileOrthoOpen, setMobileOrthoOpen] = useState(false);
   
+  const aboutTimeoutRef = useRef(null);
   const dropdownRef = useRef(null);
   const timeoutRef = useRef(null);
   const orthoTimeoutRef = useRef(null);
   const { t } = useLanguage();
+
+  // Desktop hover for About
+  const handleAboutEnter = () => {
+    if (aboutTimeoutRef.current) clearTimeout(aboutTimeoutRef.current);
+    setAboutDropdownOpen(true);
+  };
+
+  const handleAboutLeave = () => {
+    aboutTimeoutRef.current = setTimeout(() => {
+      setAboutDropdownOpen(false);
+    }, 180);
+  };
 
   // Desktop hover for Specialities
   const handleMouseEnter = () => {
@@ -79,6 +94,7 @@ export default function Navbar({ onOpenBooking, onOpenEmergency, currentPage = '
 
   const closeMobile = () => {
     setMobileMenuOpen(false);
+    setMobileAboutOpen(false);
     setMobileSpecialtiesOpen(false);
     setMobileOrthoOpen(false);
   };
@@ -102,16 +118,58 @@ export default function Navbar({ onOpenBooking, onOpenEmergency, currentPage = '
         {/* Desktop Navigation Menu */}
         <nav className="hidden lg:block">
           <ul className="flex items-center gap-4 xl:gap-6 list-none font-bold text-[15.5px] xl:text-[16.5px] text-[#002e29]">
-            {/* About Page Link */}
-            <li>
+            {/* About Page Dropdown */}
+            <li
+              className="relative"
+              onMouseEnter={handleAboutEnter}
+              onMouseLeave={handleAboutLeave}
+            >
               <button 
                 onClick={() => onNavigate('about')} 
-                className={`hover:text-[#008277] transition-colors py-2 cursor-pointer ${
-                  currentPage === 'about' ? 'text-[#008277] border-b-2 border-[#008277]' : ''
+                className={`flex items-center gap-1 hover:text-[#008277] transition-colors py-2 cursor-pointer ${
+                  currentPage === 'about' || currentPage === 'founders' ? 'text-[#008277] border-b-2 border-[#008277]' : ''
                 }`}
               >
-                {t('navAbout')}
+                <span>{t('navAbout')}</span>
+                <ChevronDown size={15} className={`transition-transform duration-200 ${aboutDropdownOpen ? 'rotate-180 text-[#008277]' : 'text-slate-400'}`} />
               </button>
+
+              <AnimatePresence>
+                {aboutDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                    transition={{ duration: 0.16, ease: 'easeOut' }}
+                    className="absolute top-full left-0 w-60 pt-2 z-50"
+                  >
+                    <div className="bg-white rounded-xl shadow-2xl border border-slate-100 py-2">
+                      <button
+                        onClick={() => {
+                          setAboutDropdownOpen(false);
+                          onNavigate('about');
+                        }}
+                        className={`w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-teal-50/80 hover:text-[#008277] transition-colors cursor-pointer ${
+                          currentPage === 'about' ? 'text-[#008277] bg-teal-50/50' : 'text-[#002e29]'
+                        }`}
+                      >
+                        About KLC Hospitals
+                      </button>
+                      <button
+                        onClick={() => {
+                          setAboutDropdownOpen(false);
+                          onNavigate('founders');
+                        }}
+                        className={`w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-teal-50/80 hover:text-[#008277] transition-colors cursor-pointer ${
+                          currentPage === 'founders' ? 'text-[#008277] bg-teal-50/50' : 'text-[#002e29]'
+                        }`}
+                      >
+                        Founders & Directors
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </li>
 
             {/* Specialities (Clean Dropdown + Page Link) */}
@@ -457,17 +515,45 @@ export default function Navbar({ onOpenBooking, onOpenEmergency, currentPage = '
 
                 {/* Mobile Links */}
                 <div className="p-4 space-y-1 text-sm font-semibold text-[#002e29]">
-                  <button 
-                    onClick={() => {
-                      closeMobile();
-                      onNavigate('about');
-                    }}
-                    className={`w-full text-left block px-3 py-2.5 rounded-lg cursor-pointer ${
-                      currentPage === 'about' ? 'bg-teal-50 text-[#008277] font-bold' : 'hover:bg-teal-50 hover:text-[#008277]'
-                    }`}
-                  >
-                    {t('navAbout')}
-                  </button>
+                  {/* About Accordion in Mobile */}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setMobileAboutOpen(!mobileAboutOpen)}
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left font-semibold cursor-pointer ${
+                        currentPage === 'about' || currentPage === 'founders' ? 'bg-teal-50 text-[#008277] font-bold' : 'hover:bg-teal-50 hover:text-[#008277]'
+                      }`}
+                    >
+                      <span>{t('navAbout')}</span>
+                      <ChevronDown 
+                        size={16} 
+                        className={`transition-transform duration-200 ${mobileAboutOpen ? 'rotate-180 text-[#008277]' : 'text-slate-400'}`} 
+                      />
+                    </button>
+
+                    {mobileAboutOpen && (
+                      <div className="pl-4 pr-2 py-1 space-y-1 border-l-2 border-teal-200 ml-3 my-1 text-xs">
+                        <button
+                          onClick={() => {
+                            closeMobile();
+                            onNavigate('about');
+                          }}
+                          className="w-full text-left block py-1.5 font-semibold text-slate-700 hover:text-[#008277] cursor-pointer"
+                        >
+                          About KLC Hospitals
+                        </button>
+                        <button
+                          onClick={() => {
+                            closeMobile();
+                            onNavigate('founders');
+                          }}
+                          className="w-full text-left block py-1.5 font-bold text-[#008277] cursor-pointer"
+                        >
+                          Founders & Directors
+                        </button>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Specialities Accordion in Mobile */}
                   <div>

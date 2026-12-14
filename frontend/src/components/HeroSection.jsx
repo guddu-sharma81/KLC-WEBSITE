@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, UserSearch, CalendarCheck2, Ambulance, MessageSquareMore, PhoneCall, ClipboardList } from 'lucide-react';
-import slider1Img from '../assets/slider1.png';
-import slider2Img from '../assets/slider2.png';
-import slider3Img from '../assets/slider3.png';
-import slider4Img from '../assets/slider4th.png';
-import slider5Img from '../assets/slider5th.png';
+import slider1Img from '../assets/slider1.webp';
+import slider2Img from '../assets/slider2.webp';
+import slider3Img from '../assets/slider3.webp';
+import slider4Img from '../assets/slider4th.webp';
+import slider5Img from '../assets/slider5th.webp';
 
 export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -102,6 +102,8 @@ export default function HeroSection() {
               alt={slides[currentSlide].alt} 
               className="w-full h-full object-fill sm:object-cover sm:object-top block m-0 p-0"
               loading="eager"
+              fetchPriority={currentSlide === 0 ? "high" : "auto"}
+              decoding="async"
             />
           </motion.div>
         </AnimatePresence>

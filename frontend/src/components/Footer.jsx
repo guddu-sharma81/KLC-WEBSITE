@@ -226,8 +226,8 @@ export default function Footer({ onOpenBooking, onOpenEmergency, onNavigate = ()
 
               <div className="flex items-start gap-2.5">
                 <Mail size={17} className="text-[#d4af37] shrink-0 mt-0.5" />
-                <a href="mailto:info@klchospitals.info" className="text-xs text-teal-300 font-bold hover:underline hover:text-teal-200">
-                  info@klchospitals.info
+                <a href="mailto:klchospitals24@gmail.com" className="text-xs text-teal-300 font-bold hover:underline hover:text-teal-200">
+                  klchospitals24@gmail.com
                 </a>
               </div>
 

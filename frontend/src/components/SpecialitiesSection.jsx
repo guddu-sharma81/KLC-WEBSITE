@@ -4,16 +4,16 @@ import {
   Scissors, Baby, Brain, Bone, Zap, Activity,
   FlaskConical, CircleDot, Users, Ribbon, ChevronRight, ArrowRight
 } from 'lucide-react';
-import generalSurgeryImg from '../assets/SERVICEPHOTO/General Surgery.png';
-import obgynImg from '../assets/SERVICEPHOTO/Obstetrics & Gynaecology.png';
-import neuroSpineImg from '../assets/SERVICEPHOTO/Neuro & Spine Surgery.png';
-import orthoImg from '../assets/SERVICEPHOTO/Ortho & Joint Replacement.png';
-import laserLapImg from '../assets/SERVICEPHOTO/Laser & Laproscopy Surgery.png';
-import gastroImg from '../assets/SERVICEPHOTO/Gastroenterology.png';
-import vascularImg from '../assets/SERVICEPHOTO/Vascular Surgery.png';
-import urologyImg from '../assets/SERVICEPHOTO/Urology.png';
-import pediatricsImg from '../assets/SERVICEPHOTO/Pediatrics.png';
-import oncologyImg from '../assets/SERVICEPHOTO/Oncology.png';
+import generalSurgeryImg from '../assets/SERVICEPHOTO/General Surgery.webp';
+import obgynImg from '../assets/SERVICEPHOTO/Obstetrics & Gynaecology.webp';
+import neuroSpineImg from '../assets/SERVICEPHOTO/Neuro & Spine Surgery.webp';
+import orthoImg from '../assets/SERVICEPHOTO/Ortho & Joint Replacement.webp';
+import laserLapImg from '../assets/SERVICEPHOTO/Laser & Laproscopy Surgery.webp';
+import gastroImg from '../assets/SERVICEPHOTO/Gastroenterology.webp';
+import vascularImg from '../assets/SERVICEPHOTO/Vascular Surgery.webp';
+import urologyImg from '../assets/SERVICEPHOTO/Urology.webp';
+import pediatricsImg from '../assets/SERVICEPHOTO/Pediatrics.webp';
+import oncologyImg from '../assets/SERVICEPHOTO/Oncology.webp';
 
 const SPECIALITIES = [
   {

@@ -1,23 +1,23 @@
 // Hospital Real Assets Registry
 
 // Service Photos
-import orthoImg from './SERVICEPHOTO/Ortho & Joint Replacement.png';
-import neuroImg from './SERVICEPHOTO/Neuro & Spine Surgery.png';
-import obgynImg from './SERVICEPHOTO/Obstetrics & Gynaecology.png';
-import generalSurgeryImg from './SERVICEPHOTO/General Surgery.png';
-import laserLapImg from './SERVICEPHOTO/Laser & Laproscopy Surgery.png';
-import gastroImg from './SERVICEPHOTO/Gastroenterology.png';
-import oncologyImg from './SERVICEPHOTO/Oncology.png';
-import pediatricsImg from './SERVICEPHOTO/Pediatrics.png';
-import urologyImg from './SERVICEPHOTO/Urology.png';
-import vascularImg from './SERVICEPHOTO/Vascular Surgery.png';
+import orthoImg from './SERVICEPHOTO/Ortho & Joint Replacement.webp';
+import neuroImg from './SERVICEPHOTO/Neuro & Spine Surgery.webp';
+import obgynImg from './SERVICEPHOTO/Obstetrics & Gynaecology.webp';
+import generalSurgeryImg from './SERVICEPHOTO/General Surgery.webp';
+import laserLapImg from './SERVICEPHOTO/Laser & Laproscopy Surgery.webp';
+import gastroImg from './SERVICEPHOTO/Gastroenterology.webp';
+import oncologyImg from './SERVICEPHOTO/Oncology.webp';
+import pediatricsImg from './SERVICEPHOTO/Pediatrics.webp';
+import urologyImg from './SERVICEPHOTO/Urology.webp';
+import vascularImg from './SERVICEPHOTO/Vascular Surgery.webp';
 
 // About Us & Campus
-import aboutUsImg from './About Us.png';
+import aboutUsImg from './About Us.webp';
 import logoImg from './logo.png.png';
 
 // Facilities
-import emergencyFacilityImg from './emergency_facility.jpg';
+import emergencyFacilityImg from './rooms/emergency.jpeg';
 import labFacilityImg from './laboratory_facility.jpg';
 import pharmacyFacilityImg from './pharmacy_facility.jpg';
 import radiologyFacilityImg from './radiology_facility.jpg';
@@ -30,6 +30,11 @@ import icuRoomImg from './rooms/icu.jpg';
 import nicuRoomImg from './rooms/nicu.jpg';
 import singleAcRoomImg from './rooms/single_ac.jpg';
 import singleNonAcRoomImg from './rooms/single_non_ac.jpg';
+
+// Founders & Board of Directors
+import directorNaveenImg from './directors/naveen_mishra.jpg';
+import directorPraveenImg from './directors/praveen_mishra.jpg';
+import directorRamKrishnaImg from './directors/ram_krishna_trivedi.jpg';
 
 export const serviceImages = {
   ortho: orthoImg,
@@ -84,5 +89,8 @@ export {
   icuRoomImg,
   nicuRoomImg,
   singleAcRoomImg,
-  singleNonAcRoomImg
+  singleNonAcRoomImg,
+  directorNaveenImg,
+  directorPraveenImg,
+  directorRamKrishnaImg
 };
