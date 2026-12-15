@@ -194,16 +194,12 @@ function injectRouteSeo(baseHtml, { title, description, keywords, canonicalUrl, 
   html = html.replace(/<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:type" content="${escapeHtml(ogType)}" />`);
   html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${escapeHtml(title)}" />`);
   html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${escapeHtml(description)}" />`);
+  html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
+  html = html.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`);
 
-  const extraHead = [
-    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
-    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
-    jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''
-  ]
-    .filter(Boolean)
-    .join('\n    ');
-
-  html = html.replace('</head>', `    ${extraHead}\n  </head>`);
+  if (jsonLd) {
+    html = html.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`);
+  }
 
   if (noscriptHtml) {
     html = html.replace('<div id="root"></div>', `<div id="root">${noscriptHtml}</div>`);
