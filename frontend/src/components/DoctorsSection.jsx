@@ -4,6 +4,8 @@ import {
   ChevronLeft, ChevronRight
 } from 'lucide-react';
 
+import { directorNaveenImg, doctorAmitImg } from '../assets/hospitalAssets';
+
 // Eagerly import all 14 official doctor banner photos from Doctorphotos folder
 const doctorImageModules = import.meta.glob('../assets/Doctorphotos/*.jpeg', { eager: true, import: 'default' });
 
@@ -91,8 +93,10 @@ const DOCTORS_LIST = [
 ];
 
 // Helper to resolve the correct photo for each doctor
-const resolveDoctorPhoto = (imageKey, index) => {
-  const match = Object.entries(doctorImageModules).find(([k]) => k.includes(imageKey));
+const resolveDoctorPhoto = (doc, index) => {
+  if (doc.id === 'doc-1') return directorNaveenImg;
+  if (doc.id === 'doc-10') return doctorAmitImg;
+  const match = Object.entries(doctorImageModules).find(([k]) => k.includes(doc.imageKey));
   if (match) return match[1];
   const allUrls = Object.values(doctorImageModules);
   return allUrls[index % allUrls.length];
@@ -241,7 +245,7 @@ export default function DoctorsSection({ onBookDoctor }) {
           }}
         >
           {DOCTORS_LIST.map((doc, index) => {
-            const photoUrl = resolveDoctorPhoto(doc.imageKey, index);
+            const photoUrl = resolveDoctorPhoto(doc, index);
 
             return (
               <div

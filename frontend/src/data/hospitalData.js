@@ -182,7 +182,8 @@ import {
   generalWardImg,
   directorNaveenImg,
   directorPraveenImg,
-  directorRamKrishnaImg
+  directorRamKrishnaImg,
+  doctorAmitImg
 } from '../assets/hospitalAssets';
 
 export const DOCTORS = [
@@ -202,7 +203,7 @@ export const DOCTORS = [
     speciality: "Managing Director",
     availableToday: true,
     slots: ["10:00 AM - 11:30 AM", "11:30 AM - 01:00 PM", "04:30 PM - 06:30 PM"],
-    image: doctorPhotos[0],
+    image: directorNaveenImg,
     badges: ["Hospital Leadership", "Managing Director"],
     location: "KLC Hospitals, Kankarbagh, Patna",
     bio: "Dr. Naveen Kumar Mishra is the Managing Director of KLC Hospitals, Patna, overseeing clinical governance, NABH quality standards, and patient-centered multi-speciality healthcare delivery.",
@@ -400,7 +401,7 @@ export const DOCTORS = [
     speciality: "General Surgeon",
     availableToday: true,
     slots: ["10:00 AM - 11:30 AM", "02:30 PM - 04:00 PM", "04:30 PM - 06:30 PM"],
-    image: doctorPhotos[13],
+    image: doctorAmitImg,
     badges: ["Surgical Care", "General Surgeon"],
     location: "KLC Hospitals, Kankarbagh, Patna",
     bio: "Dr. Amit Singh (MBBS, MS - General Surgery) is a skilled General Surgeon at KLC Hospitals, Patna, performing laparoscopic gallbladder, hernia, appendix, and emergency trauma surgeries.",

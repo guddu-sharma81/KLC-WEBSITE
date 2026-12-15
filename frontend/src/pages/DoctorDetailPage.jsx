@@ -301,9 +301,13 @@ export default function DoctorDetailPage({ doctorSlug, onOpenBooking, onBookDoct
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {otherDoctors.map((rel) => (
-              <div
+              <a
                 key={rel.id}
-                onClick={() => onNavigate('doctor-detail', rel.slug)}
+                href={`/doctors/${rel.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('doctor-detail', rel.slug);
+                }}
                 className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:shadow-lg hover:border-[#008277]/40 transition-all cursor-pointer flex items-center gap-4"
               >
                 <img
@@ -318,7 +322,7 @@ export default function DoctorDetailPage({ doctorSlug, onOpenBooking, onBookDoct
                   <p className="text-xs font-bold text-[#008277] truncate">{rel.designation}</p>
                   <p className="text-[11px] text-slate-500 mt-0.5 truncate">{rel.departmentName}</p>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </section>

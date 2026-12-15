@@ -35,6 +35,7 @@ import singleNonAcRoomImg from './rooms/single_non_ac.jpg';
 import directorNaveenImg from './directors/naveen_mishra.jpg';
 import directorPraveenImg from './directors/praveen_mishra.jpg';
 import directorRamKrishnaImg from './directors/ram_krishna_trivedi.jpg';
+import doctorAmitImg from './directors/amit_singh.jpg';
 
 export const serviceImages = {
   ortho: orthoImg,
@@ -92,5 +93,6 @@ export {
   singleNonAcRoomImg,
   directorNaveenImg,
   directorPraveenImg,
-  directorRamKrishnaImg
+  directorRamKrishnaImg,
+  doctorAmitImg
 };

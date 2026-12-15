@@ -192,9 +192,10 @@ export default function DoctorsPage({ onOpenBooking, onBookDoctor, onNavigate })
 
                 {/* Bottom Actions: View SEO Profile & Book OPD */}
                 <div className="p-5 pt-0 grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
+                  <a
+                    href={`/doctors/${doc.slug}`}
                     onClick={(e) => {
+                      e.preventDefault();
                       e.stopPropagation();
                       onNavigate('doctor-detail', doc.slug);
                     }}
@@ -202,7 +203,7 @@ export default function DoctorsPage({ onOpenBooking, onBookDoctor, onNavigate })
                   >
                     <span>View Profile</span>
                     <ArrowRight size={13} />
-                  </button>
+                  </a>
                   <button
                     type="button"
                     onClick={(e) => {
