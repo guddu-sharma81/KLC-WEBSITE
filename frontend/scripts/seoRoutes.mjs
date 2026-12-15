@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE_URL = 'https://klchospitals.com';
+const SITE_URL = 'https://www.klchospitals.com';
 
 const DOCTORS_SEO = [
   {
